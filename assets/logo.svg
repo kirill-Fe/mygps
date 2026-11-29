@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ZALUPA">
+  <defs>
+    <linearGradient id="zg" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C084FC"/>
+      <stop offset="0.55" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#63F2C8"/>
+    </linearGradient>
+    <radialGradient id="zglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#111114"/>
+  <circle cx="64" cy="64" r="58" fill="url(#zglow)"/>
+  <path d="M36 40H92L36 88H92" fill="none" stroke="url(#zg)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="40" r="7.5" fill="#63F2C8"/>
+  <circle cx="92" cy="88" r="7.5" fill="#A855F7"/>
+</svg>
