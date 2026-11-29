@@ -1,0 +1,17 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "apkUrl": "download/zalupa.apk",
+  "siteUrl": "https://kirill-fe.github.io/mygps/",
+  "publishedAt": "2026-11-29",
+  "mandatory": false,
+  "apkSize": "≈ 52 МБ",
+  "apkSha256": "14a1e66b22afaac148142a0ba2c9a4922458f4303069a0151fc6b81b63ca17b6",
+  "changelog": [
+    "Проверка обновлений прямо в приложении",
+    "Окно с changelog и кнопкой скачивания",
+    "Ссылки на сайт и Florik Projects в настройках",
+    "Кредиты автора на экране знакомства",
+    "Стабильнее карта и запись маршрута"
+  ]
+}

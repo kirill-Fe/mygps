@@ -1,0 +1,235 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZALUPA — GPS-трекер с характером</title>
+  <meta name="description" content="ZALUPA — личный GPS-трекер для Android. Пишет маршрут в фоне, хранит историю только на телефоне, показывает статистику, хитмап и экспортирует GPX. Без API-ключей, аккаунтов и облака.">
+  <meta name="theme-color" content="#09090B">
+  <meta property="og:title" content="ZALUPA — GPS-трекер с характером">
+  <meta property="og:description" content="Помнит, где ты шлялся, даже если сам уже забыл. Локально, без API-ключей и облака.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kirill-fe.github.io/mygps/">
+  <meta property="og:image" content="https://kirill-fe.github.io/mygps/assets/screenshots/map.png">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm12-10a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM8 17h5.5a3.5 3.5 0 0 0 0-7H10a3 3 0 0 1 0-6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l3.5-4 3 2.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heat" viewBox="0 0 24 24"><path d="M12 21c3.8-3.2 6-6.1 6-9a6 6 0 1 0-12 0c0 2.9 2.2 5.8 6 9Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="11.5" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8.1 7 9.5 4-1.4 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.5 12 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="11.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12 15 7 7m-3-3 2-2m-5-1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.8 8c-.1-.3-.5-1.4.1-2.9 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .6 1.5.2 2.6.1 2.9a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="ZALUPA на главную">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span>ZALUPA</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="#features">Возможности</a>
+      <a href="#screens">Скриншоты</a>
+      <a href="#updates">Обновления</a>
+      <a href="#install">Установка</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="version-pill" data-version-pill>v1.1.0</span>
+      <a class="btn btn-small btn-primary" href="download/zalupa.apk" data-download>Скачать</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> GPS-трекер с характером</div>
+        <h1>Твой маршрут.<br><em>Твой телефон.</em><br>Твой характер.</h1>
+        <p class="lead">ZALUPA пишет, где ты шлялся, даже если сам уже забыл. В фоне, без облака и без единого API-ключа. История, статистика, хитмап и GPX — всё на устройстве.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="download/zalupa.apk" data-download>
+            <svg><use href="#i-download"/></svg>
+            <span>Скачать APK</span>
+            <span class="btn-meta" data-size>Android 10+</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#updates">Что нового <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="hero-meta">
+          <li><svg><use href="#i-check"/></svg> Без API-ключа</li>
+          <li><svg><use href="#i-check"/></svg> 100% локально</li>
+          <li><svg><use href="#i-check"/></svg> Без аккаунта</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone phone-hero">
+          <div class="phone-notch"></div>
+          <img src="assets/screenshots/map.png" alt="Экран карты ZALUPA с маршрутом" loading="eager">
+        </div>
+        <div class="float-card float-a"><b data-version>1.1.0</b><span>актуальная версия</span></div>
+        <div class="float-card float-b"><span class="pulse"></span><b>Пишет маршрут</b><span>в фоне</span></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Коротко о приложении">
+      <div class="ticker-track">
+        <span>0 API-ключей</span><i>✦</i><span>100% на телефоне</span><i>✦</i><span>4 вкладки</span><i>✦</i><span>GPX-экспорт</span><i>✦</i><span>3 режима мата</span><i>✦</i><span>Android 10+</span><i>✦</i>
+        <span>0 API-ключей</span><i>✦</i><span>100% на телефоне</span><i>✦</i><span>4 вкладки</span><i>✦</i><span>GPX-экспорт</span><i>✦</i><span>3 режима мата</span><i>✦</i><span>Android 10+</span><i>✦</i>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Возможности</span>
+          <h2>Всё, что нужно.<br><em>Ничего лишнего.</em></h2>
+        </div>
+        <p>Никаких подписок, рекламы и «войдите через Google». Просто приложение, которое знает, где ты был, и не болтает об этом лишнего.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal"><div class="ficon mint"><svg><use href="#i-route"/></svg></div><h3>Пишет в фоне</h3><p>Foreground Service, Fused Location и аккуратный фильтр точек. Можно убрать телефон в карман и идти.</p></article>
+        <article class="feature reveal"><div class="ficon purple"><svg><use href="#i-history"/></svg></div><h3>История по дням</h3><p>Каждый день — отдельный маршрут, километры, время в движении и остановки. Календарь активности в комплекте.</p></article>
+        <article class="feature reveal"><div class="ficon blue"><svg><use href="#i-chart"/></svg></div><h3>Статистика</h3><p>День, неделя, месяц, год и всё время. Графики, сравнение месяцев и лучший день — без таблиц в Excel.</p></article>
+        <article class="feature reveal"><div class="ficon amber"><svg><use href="#i-heat"/></svg></div><h3>Хитмап</h3><p>Видно, где тебя носит чаще всего. Тепловая карта строится по твоим точкам прямо на устройстве.</p></article>
+        <article class="feature reveal"><div class="ficon purple"><svg><use href="#i-export"/></svg></div><h3>GPX и бэкап</h3><p>Экспорт всех маршрутов в один GPX, резервная копия SQLite и автоматический бэкап раз в сутки.</p></article>
+        <article class="feature reveal"><div class="ficon mint"><svg><use href="#i-shield"/></svg></div><h3>Приватность</h3><p>Координаты не уходят на сервер. Никакой аналитики. Удалить всю историю можно одной кнопкой.</p></article>
+        <article class="feature reveal"><div class="ficon amber"><svg><use href="#i-mic"/></svg></div><h3>Характер</h3><p>Три режима общения: вежливый, дружеский мат и максимальный. Копирайт меняется вместе с режимом.</p></article>
+        <article class="feature reveal"><div class="ficon blue"><svg><use href="#i-key"/></svg></div><h3>Без API-ключа</h3><p>MapLibre и бесплатные растровые тайлы CARTO, OpenStreetMap и Esri. Никаких регистраций и биллинга.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-screens" id="screens">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Скриншоты</span>
+          <h2>Тёмно. <em>Резко. По делу.</em></h2>
+        </div>
+        <p>Четыре вкладки, живые карты и графики, которые не стыдно открыть. Всё на русском, всё под рукой.</p>
+      </div>
+      <div class="screens">
+        <figure class="screen reveal"><div class="phone"><div class="phone-notch"></div><img src="assets/screenshots/map.png" alt="Карта с маршрутом" loading="lazy"></div><figcaption><b>Карта</b><span>маршрут, хитмап, текущая точка</span></figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><div class="phone-notch"></div><img src="assets/screenshots/history.png" alt="История по дням" loading="lazy"></div><figcaption><b>История</b><span>дни, километры, остановки</span></figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><div class="phone-notch"></div><img src="assets/screenshots/stats.png" alt="Статистика и графики" loading="lazy"></div><figcaption><b>Статистика</b><span>графики и сравнение месяцев</span></figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><div class="phone-notch"></div><img src="assets/screenshots/settings.png" alt="Настройки приложения" loading="lazy"></div><figcaption><b>Настройки</b><span>характер, карта, данные</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section updates" id="updates">
+      <div class="update-card reveal">
+        <div class="update-main">
+          <span class="kicker">Обновления</span>
+          <div class="update-title">
+            <h2>Версия <span data-version>1.1.0</span></h2>
+            <span class="badge live"><span class="pulse"></span> актуально</span>
+          </div>
+          <p class="update-date">Опубликовано <time data-date datetime="2026-11-29">29 ноября 2026</time>. Приложение само проверяет этот файл при запуске — если версия новее, покажет окно с кнопкой обновления.</p>
+          <ul class="changelog" data-changelog>
+            <li>Проверка обновлений прямо в приложении</li>
+            <li>Окно с changelog и кнопкой скачивания</li>
+            <li>Ссылки на сайт и Florik Projects в настройках</li>
+            <li>Кредиты автора на экране знакомства</li>
+            <li>Стабильнее карта и запись маршрута</li>
+          </ul>
+          <div class="update-actions">
+            <a class="btn btn-primary" href="download/zalupa.apk" data-download><svg><use href="#i-download"/></svg> Скачать <span data-version>1.1.0</span></a>
+            <a class="btn btn-ghost" href="version.json" target="_blank" rel="noopener">version.json</a>
+          </div>
+        </div>
+        <aside class="update-side">
+          <div class="side-row"><span>Версия</span><b data-version>1.1.0</b></div>
+          <div class="side-row"><span>Код версии</span><b data-code>2</b></div>
+          <div class="side-row"><span>Размер</span><b data-size>≈ 52 МБ</b></div>
+          <div class="side-row"><span>Минимум</span><b>Android 10</b></div>
+          <div class="side-row"><span>Подпись</span><b>release</b></div>
+          <div class="side-row"><span>Цена</span><b class="mint">0 ₽</b></div>
+          <p class="side-note">Новая версия ставится поверх старой. База маршрутов и настройки остаются на месте.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section install" id="install">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Установка</span>
+          <h2>Три шага. <em>Без Play Market.</em></h2>
+        </div>
+        <p>APK лежит на этом сайте. Android спросит разрешение на установку из браузера — это нормально для приложения вне магазина.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><span class="step-num">01</span><h3>Скачай APK</h3><p>Нажми «Скачать APK». Файл весит немного, потому что внутри нет рекламных SDK и аналитики.</p></article>
+        <article class="step reveal"><span class="step-num">02</span><h3>Разреши установку</h3><p>Открой файл и разреши браузеру или проводнику устанавливать приложения. Android покажет предупреждение — подтверди.</p></article>
+        <article class="step reveal"><span class="step-num">03</span><h3>Запусти и разреши GPS</h3><p>Выдай геолокацию, уведомления и «Всегда» для фона. Дальше ZALUPA сама начнёт писать маршрут.</p></article>
+      </div>
+      <div class="download-panel reveal">
+        <div>
+          <span class="kicker">Прямая ссылка</span>
+          <h3>ZALUPA <span data-version>1.1.0</span> · APK</h3>
+          <p>Для Android 10 и новее. Подпись release, обновления ставятся поверх.</p>
+          <p class="checksum">SHA-256: <code data-sha>14a1e66b…17b6</code></p>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg" href="download/zalupa.apk" data-download><svg><use href="#i-download"/></svg> Скачать APK</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">Скопировать ссылку</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy">
+      <div class="privacy-card reveal">
+        <div class="privacy-icon"><svg><use href="#i-shield"/></svg></div>
+        <div>
+          <span class="kicker">Приватность</span>
+          <h2>Твои координаты — <em>только твои.</em></h2>
+          <p>ZALUPA не отправляет маршруты на сервер, не требует аккаунт и не встраивает аналитику. Сайт отдаёт только APK, JSON с версией и картинки. Карта подгружает тайлы у CARTO, OpenStreetMap и Esri — это просто картинки карты, без твоего трека.</p>
+          <ul class="privacy-list">
+            <li><svg><use href="#i-check"/></svg> История хранится в Room на устройстве</li>
+            <li><svg><use href="#i-check"/></svg> Нет серверной аналитики и трекеров</li>
+            <li><svg><use href="#i-check"/></svg> Удаление всей истории одной кнопкой</li>
+            <li><svg><use href="#i-check"/></svg> Экспорт GPX и SQLite в выбранное место</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-inner reveal">
+        <img src="assets/logo.svg" alt="" width="64" height="64">
+        <h2>Помнит, где ты шлялся.<br><em>Даже если сам уже забыл.</em></h2>
+        <a class="btn btn-primary btn-lg" href="download/zalupa.apk" data-download><svg><use href="#i-download"/></svg> Скачать ZALUPA</a>
+        <p class="cta-note">Android 10+ · <span data-size>≈ 52 МБ</span> · без API-ключей</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="34"><span>ZALUPA</span></a>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="#features">Возможности</a>
+        <a href="#screens">Скриншоты</a>
+        <a href="#updates">Обновления</a>
+        <a href="version.json" target="_blank" rel="noopener">version.json</a>
+        <a href="https://github.com/kirill-fe" target="_blank" rel="noopener"><svg class="gh"><use href="#i-github"/></svg> GitHub</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>сделано <a href="https://kirill-fe.github.io/projects" target="_blank" rel="noopener">Florik Projects</a></p>
+      <p>© <span id="year">2026</span> ZALUPA · GPS-трекер с характером</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
